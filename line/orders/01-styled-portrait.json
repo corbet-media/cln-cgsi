@@ -1,0 +1,36 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000101",
+  "kind": "image.picture",
+  "zone": "private",
+  "language": "en-GB",
+  "work": "line-styled-portrait",
+  "entries": {
+    "brand": "northline",
+    "image": "editorial",
+    "look": "studio-paper",
+    "face": "ada",
+    "tone": "clear"
+  },
+  "brief": {
+    "title": "Workshop explainer portrait",
+    "picture": "Ada standing beside an oak workbench by a north workshop window, framed three-quarters below shoulder height beside a painted shop plaque.",
+    "look": "Soft window light from the left on damp limestone and muted slate knit.",
+    "words": "WORKSHOP",
+    "aspect": "4:5",
+    "minWidth": 640,
+    "marks": [
+      { "id": "actor", "what": "Ada head and shoulders", "at": [320, 220, 260, 420] },
+      { "id": "plaque", "what": "Painted plaque reading WORKSHOP", "at": [680, 300, 200, 90] }
+    ],
+    "alt": { "en-GB": "Ada beside a north window stone workbench and workshop plaque" },
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    },
+    "people": ["consent/ada-2026"]
+  },
+  "requestedAt": "2027-01-04T09:10:00.000Z[Europe/Zurich]"
+}

@@ -1,0 +1,17 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000006",
+  "kind": "image.picture",
+  "zone": "private",
+  "brief": {
+    "title": "Headland lighthouse in squall",
+    "picture": "A concrete headland lighthouse on the left vertical line taking wind-driven sea spray along its seawall, seen from a low angle over wet basalt boulders.",
+    "look": "High-contrast black-and-white silver gelatin look with deep wet basalt tones and crisp white foam crests.",
+    "aspect": "16:9",
+    "minWidth": 1280,
+    "alt": { "en": "Black-and-white wide view of a headland lighthouse battered by storm spray" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": []
+  },
+  "requestedAt": "2027-01-04T09:05:00.000Z[Europe/Zurich]"
+}

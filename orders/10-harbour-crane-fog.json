@@ -1,0 +1,20 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000010",
+  "kind": "image.picture",
+  "zone": "private",
+  "brief": {
+    "title": "Harbour gantry in winter fog",
+    "picture": "A riveted rusted steel harbour gantry crane looming above slick wet quay cobblestones with its boom climbing into pale coastal fog at the upper right.",
+    "look": "Pale sea-fog daylight, oxidized iron red-brown against wet anthracite cobblestones.",
+    "aspect": "4:3",
+    "minWidth": 960,
+    "marks": [
+      { "id": "gantry-boom", "what": "Riveted crane boom rising into coastal fog", "at": [580, 310] }
+    ],
+    "alt": { "en": "A weathered steel harbour crane rising out of winter fog above wet cobblestones" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": []
+  },
+  "requestedAt": "2027-01-04T09:09:00.000Z[Europe/Zurich]"
+}

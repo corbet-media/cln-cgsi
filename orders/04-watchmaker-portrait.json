@@ -1,0 +1,21 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000004",
+  "kind": "image.picture",
+  "zone": "private",
+  "brief": {
+    "title": "Watchmaker at work",
+    "picture": "A female watchmaker seen in medium close-up from the right three-quarters side, leaning over a worn beechwood workbench and adjusting a brass gear train with tweezers.",
+    "look": "Crisp cool northern window light from the left, small warm brass reflections, worn dark navy work coat.",
+    "aspect": "4:5",
+    "minWidth": 1000,
+    "marks": [
+      { "id": "watchmaker", "what": "Watchmaker head and loupe", "at": [520, 380] },
+      { "id": "hands-movement", "what": "Hands holding tweezers over brass movement", "at": [480, 720, 280, 180] }
+    ],
+    "alt": { "en": "A watchmaker adjusting brass gears with tweezers at a wooden bench" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": ["consent/atelier-marta-2026"]
+  },
+  "requestedAt": "2027-01-04T09:03:00.000Z[Europe/Zurich]"
+}

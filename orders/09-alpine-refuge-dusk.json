@@ -1,0 +1,18 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000009",
+  "kind": "image.picture",
+  "zone": "private",
+  "brief": {
+    "title": "Timber refuge at blue hour",
+    "picture": "A weathered larch-shingle alpine refuge perched on a snow-scoured granite ridge rising diagonally across a wide horizontal frame.",
+    "look": "Cool Prussian-blue twilight ambient light with one small warm kerosene glow inside the upper gable window.",
+    "aspect": "2:1",
+    "minWidth": 1400,
+    "seed": 19,
+    "alt": { "en": "A larch-shingle alpine hut glowing softly against a blue twilight ridge" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": []
+  },
+  "requestedAt": "2027-01-04T09:08:00.000Z[Europe/Zurich]"
+}

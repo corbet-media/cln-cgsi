@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000005",
+  "kind": "image.picture",
+  "zone": "private",
+  "rough": true,
+  "brief": {
+    "title": "Canal lock rough composition",
+    "picture": "Two timber canal lock gates meeting at an obtuse angle under an iron footbridge, viewed from a high bank looking down along the lock chamber toward a weir.",
+    "look": "Loose dry-brush India ink lines on off-white cotton paper, clear tonal massing without fine hatch polish.",
+    "aspect": "16:9",
+    "minWidth": 1280,
+    "seed": 42,
+    "alt": { "en": "A rough ink composition study of timber canal lock gates and an iron footbridge" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": []
+  },
+  "requestedAt": "2027-01-04T09:04:00.000Z[Europe/Zurich]"
+}

@@ -1,0 +1,17 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000008",
+  "kind": "image.picture",
+  "zone": "private",
+  "brief": {
+    "title": "Baker hands folding dough",
+    "picture": "Weathered baker hands folding hydrated rye dough onto a scarred flour-dusted maple board beside a brass bench scraper, viewed from steep overhead.",
+    "look": "Low side light from an open shutter on the left raking across flour dust, warm oat and burnt umber.",
+    "aspect": "3:2",
+    "minWidth": 1200,
+    "alt": { "en": "Overhead view of hands folding rye dough on a flour-dusted maple board" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": []
+  },
+  "requestedAt": "2027-01-04T09:07:00.000Z[Europe/Zurich]"
+}

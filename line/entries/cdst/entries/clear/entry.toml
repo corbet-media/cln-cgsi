@@ -1,0 +1,16 @@
+contract = 1
+about = "Calm, plain-spoken guide for visible lettering and technical imagery."
+state = "draft"
+
+[fields]
+character = ["clear", "candid", "grounded", "unhurried"]
+signature = "Short active instructions that state the cause first."
+never = ["never say \"simply\"", "never say \"just\""]
+language-tag = "en-GB"
+contractions = "never"
+prefer-words = ["utilize -> use", "execute -> run"]
+aside-marks = ["parentheses"]
+heading-case = "sentence"
+emphasis = ["italics"]
+exclamation-marks = "never"
+emoji = "never"

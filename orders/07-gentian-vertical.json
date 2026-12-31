@@ -1,0 +1,17 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000007",
+  "kind": "image.picture",
+  "zone": "private",
+  "brief": {
+    "title": "Alpine gentian specimen",
+    "picture": "A single deep cobalt-blue trumpet gentian emerging in vertical close-up between grey limestone scree and dry lichen tufts, quiet stone space above.",
+    "look": "High overcast alpine daylight, crisp petal veins, cold mineral grey surrounding saturated cobalt flower.",
+    "aspect": "9:16",
+    "minWidth": 720,
+    "alt": { "en": "A vertical close-up of a cobalt trumpet gentian growing among grey limestone scree" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": []
+  },
+  "requestedAt": "2027-01-04T09:06:00.000Z[Europe/Zurich]"
+}

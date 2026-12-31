@@ -1,0 +1,292 @@
+# Checks for cdsi/form.toml (image), in field order.
+contract = 1
+category = "image"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Inspect the image at full frame and check whether its global visual feel embodies the adjectives in character, strongest first."
+ask = "Does the picture convey the visual adjectives listed in character?"
+kept = "Overall impression matches the entry's character traits."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "View the image blind alongside unrelated works and check whether the single visual hallmark named in signature is immediately clear."
+ask = "Is the visual hallmark named in signature clearly present?"
+kept = "The blind viewer spots the defining signature trait."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Scan foreground, midground, background, and rendering style against every exclusion listed in never."
+ask = "Is the picture completely free of every excluded motif or trait in never?"
+kept = "Zero forbidden motifs, styles, or artifacts from never appear."
+reason = "off_brief"
+
+[[check]]
+field = "medium"
+who = "model"
+how = "Inspect surface, mark-making, and optical behaviour to classify the craft medium (photograph, illustration, painting, drawing, print, 3d-render, collage, or mixed-media)."
+ask = "Does the image belong to the craft medium named in medium?"
+kept = "Craft medium matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "shading"
+who = "model"
+how = "Examine light-to-shadow transitions on primary forms (photoreal, painterly, cel-shaded, flat-fill, hatched, stippled, or smooth-3d)."
+ask = "Are light, shadow, and volume rendered in the shading style of the entry?"
+kept = "Form modelling matches the named shading method."
+reason = "off_style"
+
+[[check]]
+field = "linework"
+who = "model"
+how = "Inspect object contours and internal edges at 100% zoom to classify outlines as none, uniform, variable, sketchy, or bold."
+ask = "Do object outlines match the entry's linework style?"
+kept = "Contour presence, weight variation, and looseness match the entry."
+reason = "off_style"
+
+[[check]]
+field = "stylisation"
+who = "model"
+how = "Judge proportions and level of likeness from photorealistic to naturalistic, stylised, geometric, or abstract."
+ask = "Does the degree of likeness vs simplification match stylisation?"
+kept = "Visual abstraction level fits the entry."
+reason = "off_style"
+
+[[check]]
+field = "shape-language"
+who = "model"
+how = "Inspect subject and set silhouettes for round, angular, blocky, or organic dominant geometry (omit for straight optical photography unless curated)."
+ask = "Do primary silhouettes and forms follow shape-language?"
+kept = "Dominant form geometry matches round, angular, blocky, or organic."
+reason = "off_style"
+
+[[check]]
+field = "texture"
+who = "model"
+how = "Inspect surfaces at 100% zoom across midtones and highlights for surface finish (clean, film-grain, paper-tooth, canvas-weave, brushstrokes, halftone, matte, glossy, or patina)."
+ask = "Does the surface texture at full zoom match the entry's texture list?"
+kept = "Surface grain, tooth, or brushwork matches the listed textures without unwanted smoothing."
+reason = "off_style"
+
+[[check]]
+field = "light-quality"
+who = "model"
+how = "Inspect cast shadow edges on primary subjects to judge soft penumbra, hard crisp edges, flat shadowless fill, or mixed fill plus accent."
+ask = "Do shadow edges match the softness or hardness in light-quality?"
+kept = "Shadow transition width matches soft, hard, flat, or mixed."
+reason = "off_style"
+
+# Source: CIELAB L* luminance histogram (https://en.wikipedia.org/wiki/CIELAB_color_space)
+[[check]]
+field = "light-key"
+who = "code"
+how = "Convert image pixels to CIE L* (0–100) and compute median L* and bright/dark tail shares: high-key (median L* > 65), mid-key (35–65), low-key (median L* < 35)."
+measure = "image.light_key"
+tool = ""
+kept = "Measured luminance distribution falls in the entry's high-key, mid-key, or low-key band."
+reason = "off_style"
+
+[[check]]
+field = "light-direction"
+who = "model"
+how = "Trace shadows and highlights back to the primary key light direction (front, side, three-quarter, backlit, top, underlit, or ambient)."
+ask = "Does the main light strike the subject from the direction in light-direction?"
+kept = "Shadow fall and rim highlights match the stated light direction."
+reason = "off_style"
+
+[[check]]
+field = "light-source"
+who = "model"
+how = "Assess colour, falloff, and beam geometry of highlights to identify the illuminant (daylight, golden-hour, blue-hour, overcast, window, studio, flash, tungsten, fluorescent, or neon)."
+ask = "Does the illumination look like the physical source named in light-source?"
+kept = "Light colour and falloff match the specified illuminant."
+reason = "off_style"
+
+[[check]]
+field = "look"
+who = "model"
+how = "Compare dominant image ground, ink, and accent colours and visual mood against the referenced cdsl look entry."
+ask = "Do the image's palette and tonal character harmonise with the referenced look?"
+kept = "Palette and polarity harmonise with the linked cdsl look."
+reason = "palette"
+
+[[check]]
+field = "colour-harmony"
+who = "model"
+how = "Inspect hue relationships across highlights, midtones, and shadows against natural, monochromatic, duotone, analogous, complementary, or limited-palette."
+ask = "Do the hues in the picture follow the scheme in colour-harmony?"
+kept = "Hue relationships match the specified harmony."
+reason = "palette"
+
+[[check]]
+field = "palette"
+who = "model"
+how = "Extract dominant colour clusters and verify chromatic fills align with the curated palette list without off-palette hues."
+ask = "Do the picture's recurring colours stay within the listed palette?"
+kept = "Dominant chromatic hues match the entry's palette."
+reason = "palette"
+
+[[check]]
+field = "colour-temperature"
+who = "model"
+how = "Inspect neutral greys, whites, shadows, and highlights for warm amber bias, neutral balance, cool slate bias, or distinct shadow/highlight split-tone hues."
+ask = "Does the overall colour cast or toning bias match colour-temperature?"
+kept = "White balance and shadow/highlight tinting match the entry."
+reason = "palette"
+
+# Source: CIELAB chroma statistics (https://en.wikipedia.org/wiki/CIELAB_color_space)
+[[check]]
+field = "saturation"
+who = "code"
+how = "Convert pixels to CIELAB and compute 90th-percentile chroma C* = sqrt(a*^2 + b*^2) (and max C*): none requires max C* <= 2; low/normal/high map to calibrated C* bands."
+measure = "image.saturation"
+tool = ""
+kept = "Measured chroma intensity falls inside the entry's none, low, normal, or high band."
+reason = "palette"
+
+# Source: Contrast (vision) — luminance contrast (https://en.wikipedia.org/wiki/Contrast_(vision))
+[[check]]
+field = "contrast"
+who = "code"
+how = "Compute CIE L* 95th-minus-5th percentile span and RMS luminance contrast across the frame: low (lifted blacks, narrow span), normal, or high (deep blacks and crisp highlights)."
+measure = "image.tonal_contrast"
+tool = ""
+kept = "Luminance contrast span falls inside the entry's low, normal, or high band."
+reason = "contrast"
+
+# Source: cgsq measure width/height after EXIF orientation
+[[check]]
+field = "aspect"
+who = "code"
+how = "Run cgsq measure to obtain shown width and height (after EXIF orientation) and compare width / height against the entry's W:H ratio within +/-1%."
+measure = "image.aspect"
+tool = "cgsq measure"
+kept = "Measured width-to-height ratio matches aspect within 1%."
+reason = "dimensions"
+
+[[check]]
+field = "projection"
+who = "model"
+how = "Inspect parallel architectural or object lines for linear perspective convergence vs flattened 2D planes, isometric axonometry, orthographic projection, oblique projection, or fisheye distortion."
+ask = "Does the spatial perspective system follow projection?"
+kept = "Perspective geometry matches perspective, flat, isometric, orthographic, oblique, or fisheye."
+reason = "off_style"
+
+[[check]]
+field = "shot-size"
+who = "model"
+how = "Inspect how much of the primary subject fills the frame (extreme-wide, wide, full, medium-wide, medium, medium-close, close-up, extreme-close-up, or macro)."
+ask = "Does the framing scale of the subject match shot-size?"
+kept = "Subject crop scale matches the named shot size."
+reason = "off_style"
+
+[[check]]
+field = "camera-angle"
+who = "model"
+how = "Observe vertical viewpoint relative to the subject and horizon tilt (eye-level, low-angle, high-angle, overhead, worm-eye, dutch-tilt, or aerial)."
+ask = "Does the camera viewpoint match camera-angle?"
+kept = "Elevation and horizon angle match the entry."
+reason = "off_style"
+
+[[check]]
+field = "focal-length"
+who = "model"
+how = "Assess field of view and foreshortening compression (wide < 35 mm, normal 35–60 mm, telephoto >= 70 mm) against the 35mm-equivalent target."
+ask = "Do perspective compression and field of view fit the target focal-length?"
+kept = "Apparent perspective distortion matches the entry's focal-length range."
+reason = "off_style"
+
+[[check]]
+field = "depth-of-field"
+who = "model"
+how = "Compare edge sharpness in foreground, subject plane, and distant background (shallow bokeh, moderate falloff, or deep edge-to-edge sharpness)."
+ask = "Does focus falloff from subject to background match depth-of-field?"
+kept = "Blur gradient matches shallow, moderate, or deep."
+reason = "off_style"
+
+[[check]]
+field = "focus"
+who = "model"
+how = "Inspect edges along the focal plane itself at 100% zoom to distinguish tack-sharp crisp detail from gentle optical soft-focus diffusion."
+ask = "Does optical sharpness at the focal plane match crisp or soft-focus?"
+kept = "Focal-plane sharpness matches focus without unintended motion blur or artificial sharpening."
+reason = "off_style"
+
+[[check]]
+field = "composition"
+who = "model"
+how = "Check placement of focal points, axes, symmetry, leading lines, framing elements, and depth planes against the listed composition rules."
+ask = "Does the frame arrange its elements according to composition?"
+kept = "Visual structure follows the named compositional patterns."
+reason = "off_style"
+
+[[check]]
+field = "negative-space"
+who = "model"
+how = "Judge how much unobstructed quiet area surrounds the subject (tight edge-to-edge, balanced margin, or generous open area)."
+ask = "Does the breathing room around the subject match tight, balanced, or generous?"
+kept = "Quiet margin around the subject fits negative-space."
+reason = "safe_area"
+
+[[check]]
+field = "background"
+who = "model"
+how = "Inspect what lies behind the subject (and check alpha transparency in image facts when transparent) against environmental, studio-backdrop, solid, or transparent."
+ask = "Does the backdrop behind the subject match background?"
+kept = "Backdrop treatment matches the entry (with clean alpha channel when transparent)."
+reason = "off_style"
+
+[[check]]
+field = "text-in-image"
+who = "model"
+how = "Inspect the entire image including corners and background signs for any words, letters, numerals, or watermarks."
+ask = "Does text inside the picture obey text-in-image (none, diegetic only, or integrated)?"
+kept = "Text presence matches none, diegetic, or integrated (with no stray gibberish or watermarks)."
+reason = "text_wrong"
+
+# --- Whole-work light clipping, colour-blindness, lit colour, and texture-scale checks ---
+
+# Source: one-shot/tools/checks.py:68-88, one-shot/craft/light-colour.md:27-29, claude-video-skills/skills/look-and-light/SKILL.md.material:24-28, most-satisfying-animation/teams/claude-code-sozu/code/tools/imgstat.py:13-17, de-kat-windmill/docs/decisions.md:205-209 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch highlight blowout, crushed shadows, and fake emissive glow. Compute gamma-encoded BT.709 luma (0.2126 R + 0.7152 G + 0.0722 B) on sRGB pixels to measure near-white and near-black shares, and inspect non-light materials for unmotivated emissive values. Starting thresholds: flag near-white (Y > 215/255) over 25% (checks.py:72-88), watch Y > 0.97 clipped and Y < 0.03 crushed-black tails (imgstat.py:13-17; noting Khronos Neutral tone mapping crushes scene greys < 0.08 via 6.25 * x^2, decisions.md:205-209), and keep emissive = 0 on non-light surfaces (authored emissive < 0.4 signals fake glow; light-colour.md:27-29, look-and-light:24-28)."
+measure = "image.clipping"
+tool = ""
+kept = "Highlights avoid unintended pale blowout, shadows avoid unintended black crush, and only real light sources glow."
+reason = "defect"
+
+# Source: Machado et al. (2009) via one-shot/tools/checks.py:171-201 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "person"
+how = "Linearize sRGB (<= 0.04045 ? c/12.92 : ((c+0.055)/1.055)^2.4), render a 3x2 sheet with Machado et al. (2009) severity-1.0 protanopia, deuteranopia, tritanopia matrices plus BT.709 greyscale, and inspect at full tile width."
+ask = "Do focal subjects, foreground/background separation, and colour-coded signals stay distinct across all three colour-blind views and greyscale?"
+kept = "Subject separation and meaning hold across protanopia, deuteranopia, tritanopia, and greyscale."
+reason = "palette"
+
+# Source: video-to-scene/v2s/stages/s08_app/color_gate.py:16-20,65-245 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Verify rendered 3D dielectric albedo fidelity on lit, unshadowed faces. Render part-ID and lit-normal passes, erode 2 px, filter to pixels with N.L >= 0.25 and unshadowed luminance >= 0.72 * N.L (>= 500 pixels), and compute median CIEDE2000 and LCh delta-H against target sRGB. Starting limits: dielectric CIEDE2000 <= 10.0 and delta-H <= 5.0 deg where chroma C* >= 12.0."
+measure = "colour.lit_albedo"
+tool = ""
+kept = "Lit, unshadowed dielectric surfaces match their target colours within perceptual bounds."
+reason = "palette"
+
+# Source: most-satisfying-animation/sandcastles/revisions/WORLDS-BUILD.md:45-48 (CC BY 4.0, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Check minimum screen-space pattern and texture feature size at viewing distance so repeating stripes or tiles do not alias or shimmer. Project surface texture/pattern frequencies to pixels at delivery resolution. Starting floor: no unfiltered repeating detail finer than ~3 px at camera distance (WORLDS-BUILD.md:47)."
+measure = "image.texture_scale"
+tool = ""
+kept = "Repeating surface patterns stay mip-filtered or coarse enough to avoid moire and shimmer."
+reason = "defect"

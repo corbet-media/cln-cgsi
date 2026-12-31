@@ -1,0 +1,172 @@
+{
+  "$defs": {
+    "BriefMark": {
+      "additionalProperties": false,
+      "description": "One named thing in the picture on a `0..=1000` normalized grid (`[x, y]` or `[x, y, w, h]`).",
+      "properties": {
+        "at": {
+          "description": "Normalized coordinates in `0..=1000`: `[x, y]` point or `[x, y, width, height]` box.",
+          "items": {
+            "format": "uint32",
+            "maximum": 1000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "what": {
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "what",
+        "at"
+      ],
+      "type": "object"
+    },
+    "PictureRights": {
+      "additionalProperties": false,
+      "description": "The rights in the picture or edited picture.",
+      "properties": {
+        "audience": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "holder": {
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "license": {
+          "description": "An SPDX licence expression.",
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "territories": {
+          "description": "ISO 3166-1 alpha-2 codes, or `001` for the world.",
+          "items": {
+            "pattern": "^([A-Z]{2}|001)$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One new picture (`image.picture`).",
+  "properties": {
+    "alt": {
+      "additionalProperties": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "description": "The text alternative by language tag.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+      },
+      "type": "object"
+    },
+    "aspect": {
+      "description": "The shape, such as `4:5`. Optional when `cds` `image.aspect` provides it.",
+      "pattern": "^[1-9][0-9]*:[1-9][0-9]*$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "look": {
+      "description": "Optional light, material, colours, manner; `cds` descriptions are added by code.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "marks": {
+      "description": "Optional named things in the picture on a `0..=1000` grid.",
+      "items": {
+        "$ref": "#/$defs/BriefMark"
+      },
+      "type": "array"
+    },
+    "minWidth": {
+      "description": "The fewest pixels across that will do.",
+      "format": "uint32",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "people": {
+      "description": "Consent references of real people shown; empty: nobody real is shown.",
+      "items": {
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "picture": {
+      "description": "What is to be seen, the most important thing first.",
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "rights": {
+      "$ref": "#/$defs/PictureRights",
+      "description": "Stated by whoever orders, never assumed."
+    },
+    "seed": {
+      "description": "Optional seed forwarded to `cai`.",
+      "format": "uint64",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "title": {
+      "description": "Short.",
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "transparent": {
+      "description": "True: the ground must be see-through; false: overrides `cds` `background = \"transparent\"`.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "words": {
+      "description": "Text that must stand in the picture, exactly as written. Absent: follow `text-in-image` / none.",
+      "pattern": "\\S",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "picture",
+    "minWidth",
+    "alt",
+    "rights",
+    "people"
+  ],
+  "title": "PictureBrief",
+  "type": "object"
+}

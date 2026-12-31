@@ -1,0 +1,15 @@
+{
+  "contract": 1,
+  "query": { "kind": "image.picture" },
+  "layers": [{ "kind": "own", "source": "cdsb", "commit": "1111111111111111111111111111111111111111" }],
+  "pieces": [
+    {
+      "piece": "cdsb",
+      "commit": "1111111111111111111111111111111111111111",
+      "rules": {},
+      "context": [{ "path": "context/voice.md", "text": "Quiet and plain." }],
+      "exemplars": []
+    }
+  ],
+  "rules": {}
+}

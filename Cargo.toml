@@ -1,0 +1,39 @@
+[package]
+name = "cgsi"
+description = "Media images: pictures and edits made through a model cai serves."
+version = "0.1.0"
+edition = "2024"
+publish = false
+build = "build.rs"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "cgsi"
+path = "src/main.rs"
+
+[dependencies]
+# Root media kit, nouns, store, door, CLI.
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811" }
+# Root sRGB/RGBA and linear sRGB colour math.
+cgs-colour = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811" }
+# Shared cdst tone reader and instructions formatter.
+cgs-tone = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811" }
+# Decodes PNG, JPEG, and WebP in safe Rust without another program.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+# JSON Schema generation for the picture and edit brief kinds.
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[build-dependencies]
+# Stamps the commit into the binary so recipes pin the exact code that made them.
+cgs = { git = "https://git.corbet.ch/corbet-media/cln-cgs.git", rev = "ca24ea9ea2e0bb3214ddbd9b7ba7e6aa788c7811" }
+
+[dev-dependencies]
+jsonschema = { version = "0.68", default-features = false }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

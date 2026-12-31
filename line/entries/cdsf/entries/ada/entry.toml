@@ -1,0 +1,26 @@
+contract = 1
+about = "Calm workshop explainer in her mid-thirties."
+state = "draft"
+
+[fields]
+character = ["calm", "attentive", "unhurried"]
+signature = "wide-set green eyes and a small mole beneath the left cheekbone"
+never = ["never exaggerated or theatrical", "never sunglasses"]
+age = 35
+presentation = "feminine"
+skin-tone = "light-medium"
+skin-undertone = "warm"
+face-shape = "oval"
+proportions = ["wide-set-eyes"]
+eye-colour = "green"
+hairline = "rounded"
+hair-colour = "dark-brown"
+hair-texture = "wavy"
+hair-style = "shoulder-length bob, parted on the left"
+eyebrows = "medium thickness, soft natural arch"
+distinguishing-marks = ["small mole beneath left cheekbone"]
+expression = "relaxed"
+gaze = "camera"
+head-yaw = "slight-right"
+eyewear = "thin-frame"
+attire = "charcoal crew-neck knit"

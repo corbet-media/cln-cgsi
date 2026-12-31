@@ -1,0 +1,10 @@
+{
+  "contract": 1,
+  "query": { "kind": "image.picture" },
+  "loading": { "piece": "cdsa", "commit": "1111111111111111111111111111111111111111" },
+  "layers": [{ "kind": "own", "source": "cdsi", "commit": "2222222222222222222222222222222222222222" }],
+  "pieces": [{ "piece": "cdsi", "commit": "2222222222222222222222222222222222222222" }],
+  "rules": {},
+  "provenance": {},
+  "entries": {}
+}

@@ -1,0 +1,20 @@
+{
+  "contract": 1,
+  "order": "0194e300-0000-7000-8000-000000000001",
+  "kind": "image.picture",
+  "zone": "private",
+  "brief": {
+    "title": "Heron at first light",
+    "picture": "A grey heron standing motionless on one leg in calm shallow marsh water under willow branches, seen from water level in side profile on the right third.",
+    "look": "Cold diffused morning light from the left, thin ground mist, slate grey and muted reed brown.",
+    "aspect": "4:5",
+    "minWidth": 1080,
+    "marks": [
+      { "id": "heron", "what": "Grey heron standing in shallow marsh water", "at": [640, 240, 240, 560] }
+    ],
+    "alt": { "en": "A grey heron standing in misty shallow marsh water at dawn" },
+    "rights": { "holder": "House", "license": "CC-BY-4.0", "territories": ["001"], "audience": "general" },
+    "people": []
+  },
+  "requestedAt": "2027-01-04T09:00:00.000Z[Europe/Zurich]"
+}
