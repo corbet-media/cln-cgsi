@@ -23,6 +23,7 @@ fn given(role: &str) -> ModelInput {
         media_type: "image/png".to_owned(),
         role: role.to_owned(),
         bytes: Vec::new(),
+        language: None,
     }
 }
 

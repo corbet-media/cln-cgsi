@@ -137,6 +137,7 @@ pub fn model_inputs(
                 media_type,
                 role: role.to_owned(),
                 bytes: blob.bytes.clone(),
+                language: None,
             });
         }
     }
@@ -163,6 +164,7 @@ pub fn model_inputs(
                             media_type: file.descriptor.media_type.clone(),
                             role: "reference".to_owned(),
                             bytes,
+                            language: None,
                         });
                     }
                     Err(refusal) if refusal.code == Code::NotFound => {
