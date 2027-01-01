@@ -64,7 +64,7 @@ fn prompt_includes_brief_style_person_words_marks_and_root_prompt_profile() {
     let style =
         ResolvedStyle::from_entries(&BTreeMap::new(), Some("4:5"), None, false, None).unwrap();
     let person_words = vec![PersonNote {
-        at: Instant::from_unix_ms(0),
+        at: Instant::from_unix_ms(0).unwrap(),
         kind: PersonNoteKind::Order,
         text: "Make the mist thicker than the style says.".to_owned(),
         by: None,
